@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portafolio | José Danilo Rivera</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    :root {
+      --bs-body-bg: #ffffff;
+      --bs-body-color: #212529;
+      --bs-primary: #0d6efd;
+    }
+    [data-theme="dark"] {
+      --bs-body-bg: #121212;
+      --bs-body-color: #e0e0e0;
+      --bs-primary: #0d6efd;
+    }
+    body {
+      background-color: var(--bs-body-bg);
+      color: var(--bs-body-color);
+      font-family: 'Segoe UI', sans-serif;
+      scroll-behavior: smooth;
+      transition: all 0.3s ease;
+    }
+    header {
+      background: linear-gradient(135deg, var(--bs-primary), #0a58ca);
+      color: #fff;
+      padding: 100px 0;
+      text-align: center;
+    }
+    header h1 { font-size: 3rem; font-weight: bold; }
+    section { padding: 80px 0; }
+    .card { transition: transform 0.3s ease, background 0.3s ease; }
+    .card:hover { transform: translateY(-5px); }
+    footer {
+      background: #212529;
+      color: #aaa;
+      text-align: center;
+      padding: 30px 0;
+    }
+    [data-theme="dark"] footer { background: #000; color: #888; }
+    .theme-toggle { cursor: pointer; border: none; background: transparent; font-size: 1.5rem; color: #fff; }
+
+    /* Timeline 2-column */
+    .timeline {
+      position: relative;
+      margin: 2rem 0;
+      padding: 0;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 100%;
+      background: var(--bs-primary);
+    }
+    .timeline-item {
+      position: relative;
+      width: 50%;
+      padding: 1rem 2rem;
+      box-sizing: border-box;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 0.6s ease-in-out;
+    }
+    .timeline-item.left { left: 0; text-align: right; }
+    .timeline-item.right { left: 50%; }
+    .timeline-item::before {
+      content: attr(data-year);
+      position: absolute;
+      top: 1rem;
+      font-weight: bold;
+      color: var(--bs-primary);
+    }
+    .timeline-item.left::before { right: -130px; }
+    .timeline-item.right::before { left: -130px; }
+    .timeline-item::after {
+      content: '';
+      position: absolute;
+      top: 1.5rem;
+      width: 16px;
+      height: 16px;
+      background: var(--bs-primary);
+      border-radius: 50%;
+      z-index: 1;
+    }
+    .timeline-item.left::after { right: -8px; }
+    .timeline-item.right::after { left: -8px; }
+    .timeline-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      .timeline-item, .timeline-item.left, .timeline-item.right {
+        width: 100%;
+        left: 0;
+        text-align: left;
+        padding-left: 3rem;
+        padding-right: 1rem;
+      }
+      .timeline-item::before { left: -120px; text-align: left; }
+      .timeline-item::after { left: -8px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#">Danilo Dev</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#perfil">Perfil</a></li>
+        <li class="nav-item"><a class="nav-link" href="#habilidades">Habilidades</a></li>
+        <li class="nav-item"><a class="nav-link" href="#proyectos">Proyectos</a></li>
+        <li class="nav-item"><a class="nav-link" href="#certificaciones">Certificaciones</a></li>
+        <li class="nav-item"><a class="nav-link" href="#fortalezas">Fortalezas</a></li>
+        <li class="nav-item"><a class="nav-link" href="#experiencia">Experiencia</a></li>
+        <li class="nav-item"><a class="nav-link" href="#educacion">Educación</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+        <li class="nav-item">
+          <button id="themeToggle" class="theme-toggle ms-3" title="Cambiar tema">
+            <i id="themeIcon" class="bi bi-moon"></i>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header>
+  <div class="container">
+    <h1>José Danilo Rivera Barahona</h1>
+    <p>Ingeniero Informático | Lic. en Matemáticas | Full Stack Developer & Data Analyst</p>
+    <div class="mt-3">
+      <a href="#proyectos" class="btn btn-light btn-lg me-2">Ver Proyectos</a>
+      <a href="../Portafolio/assets/CV/Cv_JoseRivera.pdf" download class="btn btn-outline-light btn-lg">Descargar CV</a>
+    </div>
+  </div>
+
+</header>
+
+<!-- Perfil -->
+<section id="perfil">
+  <div class="container">
+    <h2 class="text-center mb-4">Perfil Profesional</h2>
+    <p class="lead text-center">
+      Ingeniero Informático y Licenciado en Matemáticas con orientación en Estadística. 
+      +2 años de experiencia en desarrollo fullstack (Java, .NET, Angular, Kotlin) y análisis de datos (Python, SQL, Spark, Power BI). 
+      Experiencia en proyectos tecnológicos para ONGs y consultoras, incluyendo mapas SIG, APIs RESTful y modelos de machine learning. 
+      Apasionado por la optimización de procesos, el aprendizaje continuo y la innovación en soluciones tecnológicas.
+    </p>
+  </div>
+</section>
+
+<!-- Habilidades -->
+<section id="habilidades" class="bg-light">
+  <div class="container">
+    <h2 class="text-center mb-5">Habilidades Técnicas</h2>
+    <div class="row text-center g-4">
+      <div class="col-md-3">
+        <i class="bi bi-code-slash display-5 text-primary"></i>
+        <h5>Backend</h5>
+        <p>Java (Spring Boot), .NET, Python</p>
+      </div>
+      <div class="col-md-3">
+        <i class="bi bi-window-stack display-5 text-primary"></i>
+        <h5>Frontend</h5>
+        <p>Angular</p>
+      </div>
+      <div class="col-md-3">
+        <i class="bi bi-database display-5 text-primary"></i>
+        <h5>Bases de Datos</h5>
+        <p>PostgreSQL, Oracle, SQL Server</p>
+      </div>
+      <div class="col-md-3">
+        <i class="bi bi-bar-chart display-5 text-primary"></i>
+        <h5>Data & AI</h5>
+        <p>Python, Spark, ML, Power BI</p>
+      </div>
+      <div class="col-md-3">
+        <i class="bi bi-check-circle display-5 text-primary"></i>
+        <h5>QA</h5>
+        <p>Pruebas funcionales, unitarias y automatizadas</p>
+      </div>
+      <div class="col-md-3">
+        <i class="bi bi-robot display-5 text-primary"></i>
+        <h5>Automatización</h5>
+        <p>n8n, LLMs, integración de workflows y procesos</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Data Science & AI -->
+<section id="data-ai">
+  <div class="container">
+    <h2 class="text-center mb-5">Data Science & AI</h2>
+    <div class="row g-4">
+
+      <!-- Proyecto ML -->
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+          <img src="https://images.unsplash.com/photo-1612831661035-f8d0c2ff8e76?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMjA3fDB8MHxzZWFyY2h8MTR8fG1hY2hpbmUlMjBsZWFybmluZ3xlbnwwfHwwfHw%3D&ixlib=rb-4.0.3&q=80&w=400" 
+               class="card-img-top" alt="Machine Learning">
+          <div class="card-body">
+            <div class="badges pb-2 text-end">
+              <span class="badge bg-primary text-white">Python</span>
+              <span class="badge bg-success text-white">Scikit-Learn</span>
+            </div>
+            <h5 class="card-title">Machine Learning</h5>
+            <p class="card-text">Modelos de clasificación y regresión aplicados a datos reales con pipelines de Python.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Proyecto Deep Learning -->
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+          <img src="https://images.unsplash.com/photo-1612831455548-c7fa9357d882?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMjA3fDB8MHxzZWFyY2h8NXx8ZGVlcCUyMGxlYXJuaW5nfGVufDB8fDB8fA%3D%3D&ixlib=rb-4.0.3&q=80&w=400" 
+               class="card-img-top" alt="Deep Learning">
+          <div class="card-body">
+            <div class="badges pb-2 text-end">
+              <span class="badge bg-primary text-white">Python</span>
+              <span class="badge bg-danger text-white">TensorFlow</span>
+            </div>
+            <h5 class="card-title">Deep Learning</h5>
+            <p class="card-text">Redes neuronales y modelos de visión computacional para clasificación y detección de patrones.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Proyecto Modelos -->
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+          <img src="https://images.unsplash.com/photo-1612831203523-f52dbd3a0f6c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMjA3fDB8MHxzZWFyY2h8N3x8ZGF0YSUyMG1vZGVsc3xlbnwwfHwwfHw%3D&ixlib=rb-4.0.3&q=80&w=400" 
+               class="card-img-top" alt="Modelos de Datos">
+          <div class="card-body">
+            <div class="badges pb-2 text-end">
+              <span class="badge bg-warning text-dark">Python</span>
+              <span class="badge bg-info text-dark">XGBoost</span>
+            </div>
+            <h5 class="card-title">Modelos Predictivos</h5>
+            <p class="card-text">Construcción de modelos de predicción, validación cruzada y optimización de hiperparámetros.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Proyecto n8n -->
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+          <img src="https://images.unsplash.com/photo-1605902711622-cfb43c4437b7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMjA3fDB8MHxzZWFyY2h8M3x8YXV0b21hdGlvbiUyMHdvcmtmbG93fGVufDB8fDB8fA%3D%3D&ixlib=rb-4.0.3&q=80&w=400" 
+               class="card-img-top" alt="Automatización n8n">
+          <div class="card-body">
+            <div class="badges pb-2 text-end">
+              <span class="badge bg-success text-white">n8n</span>
+              <span class="badge bg-primary text-white">Workflows</span>
+            </div>
+            <h5 class="card-title">Automatización</h5>
+            <p class="card-text">Integración de flujos de trabajo y procesos con n8n para eficiencia operativa.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- Proyectos -->
+<section id="proyectos" class="bg-light">
+  <div class="container">
+    <h2 class="text-center mb-5">Proyectos</h2>
+    <div class="row g-4">
+
+      <!-- Proyecto 1 -->
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+          <img src="https://via.placeholder.com/400x250" class="card-img-top" alt="Sistema Hospitalario">
+          <div class="card-body">
+            <div class="badges pb-2 text-end">
+              <span class="badge bg-primary text-white">Angular</span>
+              <span class="badge bg-success text-white">Spring Boot</span>
+            </div>
+            <h5 class="card-title">Sistema Hospitalario</h5>
+            <p class="card-text">Aplicación Fullstack con Angular y Spring Boot para gestión de citas médicas, farmacia y reportería.</p>
+            <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modal1">Ver más</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Proyecto 1 -->
+      <div class="modal fade" id="modal1" tabindex="-1" aria-labelledby="modal1Label" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="modal1Label">Sistema Hospitalario</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <div class="row g-3 mb-3">
+                <div class="col-md-6"><img src="https://via.placeholder.com/400x250" class="img-fluid rounded" alt="Preview 1"></div>
+                <div class="col-md-6"><img src="https://via.placeholder.com/400x250" class="img-fluid rounded" alt="Preview 2"></div>
+              </div>
+              <ul>
+                <li>Gestión de citas médicas, pacientes y empleados.</li>
+                <li>Módulo de farmacia para control de inventario y recetas.</li>
+                <li>Panel de administración y reportes con gráficas dinámicas.</li>
+                <li>Integración con API RESTful para módulos móviles.</li>
+              </ul>
+              <p>Tecnologías: Angular, Spring Boot, PostgreSQL, Docker.</p>
+            </div>
+            <div class="modal-footer">
+              <a href="https://github.com/tu-repo" class="btn btn-primary" target="_blank"><i class="bi bi-github"></i> Ver Código</a>
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Proyecto 2 -->
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+          <img src="./assets/geoportal/imag1.png" class="card-img-top" alt="Geoportal Honduras">
+          <div class="card-body">
+            <div class="badges pb-2 text-end">
+              <span class="badge bg-primary text-white">Angular</span>
+              <span class="badge bg-success text-white">GeoServer</span>
+              <span class="badge bg-info text-dark">PostGIS</span>
+            </div>
+            <h5 class="card-title">Geoportal Honduras</h5>
+            <p class="card-text">Plataforma GIS con Angular, GeoServer y PostGIS para mapas interactivos de áreas naturales y rutas.</p>
+            <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modal2">Ver más</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Proyecto 2 -->
+      <div class="modal fade" id="modal2" tabindex="-1" aria-labelledby="modal2Label" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="modal2Label">Geoportal Honduras</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <div class="row g-3 mb-3">
+                <div class="col-md-6"><img src="./assets/geoportal/imag2.png" class="img-fluid rounded" alt="Preview 1"></div>
+                <div class="col-md-6"><img src="./assets/geoportal/imag3.png" class="img-fluid rounded" alt="Preview 2"></div>
+              </div>
+              <ul>
+                <li>Mapas interactivos de áreas protegidas y rutas seguras.</li>
+                <li>Visualización de capas SIG y estadísticas geoespaciales.</li>
+                <li>Control de capas y filtros avanzados.</li>
+              </ul>
+              <p>Tecnologías: Angular, GeoServer, PostGIS, OpenLayers.</p>
+            </div>
+            <div class="modal-footer">
+              <a href="https://github.com/DaniloRiver/Geoportal/tree/master" class="btn btn-primary" target="_blank"><i class="bi bi-box-arrow-up-right"></i> Demo</a>
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Proyecto 3 -->
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+          <img src="https://via.placeholder.com/400x250" class="card-img-top" alt="Turismo App">
+          <div class="card-body">
+            <div class="badges pb-2 text-end">
+              <span class="badge bg-warning text-dark">Kotlin</span>
+              <span class="badge bg-success text-white">Spring Boot</span>
+            </div>
+            <h5 class="card-title">Turismo App</h5>
+            <p class="card-text">App móvil en Kotlin para rutas seguras, puntos de interés y hoteles con API en Spring Boot.</p>
+            <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modal3">Ver más</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Proyecto 3 -->
+      <div class="modal fade" id="modal3" tabindex="-1" aria-labelledby="modal3Label" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="modal3Label">Turismo App</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <div class="row g-3 mb-3">
+                <div class="col-md-6"><img src="https://via.placeholder.com/400x250" class="img-fluid rounded" alt="Preview 1"></div>
+                <div class="col-md-6"><img src="https://via.placeholder.com/400x250" class="img-fluid rounded" alt="Preview 2"></div>
+              </div>
+              <ul>
+                <li>Rutas turísticas seguras y puntos de interés geolocalizados.</li>
+                <li>Gestión de hoteles y reservas desde la app.</li>
+                <li>API RESTful para sincronización con backend Spring Boot.</li>
+              </ul>
+              <p>Tecnologías: Kotlin, Spring Boot, PostgreSQL, API RESTful.</p>
+            </div>
+            <div class="modal-footer">
+              <a href="https://github.com/tu-repo" class="btn btn-primary" target="_blank"><i class="bi bi-github"></i> Ver Código</a>
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Proyecto 4 -->
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+           <div class="col gap-3 py-2" style="display: flex; justify-content: center;">
+            <img
+              src="./assets/appDelivery/imag1.png"
+              style="height: 11rem; width: 6rem;"
+              class="card-img-top"
+              alt="foto 1"
+              />
+
+              <img
+              src="./assets/appDelivery/imag2.png";
+              style="height: 11rem; width: 6rem;"
+              class="card-img-top"
+              alt="foto 2"
+              />
+
+              <img
+              src="./assets/appDelivery/imag3.png";
+              style="height: 11rem; width: 6rem;"
+              class="card-img-top"
+              alt="foto 3"
+                />
+           </div>
+
+          <div class="card-body">
+            <div class="badges pb-2 text-end">
+              <span class="badge bg-warning text-dark">Kotlin</span>
+              <span class="badge bg-success text-white">Node.js</span>
+              <span class="badge bg-info text-dark">PostgreSQL</span>
+            </div>
+            <h5 class="card-title">Delivery App</h5>
+            <p class="card-text">Aplicación móvil y backend con Kotlin, Node.js y PostgreSQL para gestión de entregas.</p>
+            <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modal4">Ver más</button>
+          </div>
+        </div>
+      </div>
+
+<div class="modal fade" id="modal4" tabindex="-1" aria-labelledby="modal4Label" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modal4Label">Delivery App</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3 mb-3">
+          <div class="col-12 col-md-6">
+            <img src="./assets/appDelivery/imag4.png" class="img-fluid rounded" alt="Preview 1" style="object-fit: contain; width: 100%;">
+          </div>
+          <div class="col-12 col-md-6">
+            <img src="./assets/appDelivery/imag1.png" class="img-fluid rounded" alt="Preview 4" style="object-fit: contain; width: 100%;">
+          </div>
+        </div>
+
+        <ul>
+          <li>Gestión de pedidos y entregas en tiempo real.</li>
+          <li>Integración con backend Node.js y base de datos PostgreSQL.</li>
+          <li>App móvil en Kotlin con notificaciones push.</li>
+        </ul>
+        <p>Tecnologías: Kotlin, Node.js, PostgreSQL, Docker.</p>
+      </div>
+      <div class="modal-footer">
+        <a href="https://github.com/tu-repo" class="btn btn-primary" target="_blank">
+          <i class="bi bi-github"></i> Ver Código
+        </a>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+      <!-- Proyecto 5 -->
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+          <img src="./assets/ecommerce/img1.png" class="card-img-top" alt="E-commerce">
+          <div class="card-body">
+            <div class="badges pb-2 text-end">
+              <span class="badge bg-primary text-white">Spring Boot</span>
+              <span class="badge bg-warning text-dark">Angular</span>
+              <span class="badge bg-info text-dark">MySQL</span>
+            </div>
+            <h5 class="card-title">E-commerce</h5>
+            <p class="card-text">Plataforma de comercio electrónico con Spring Boot, Angular y MySQL, incluyendo pagos y administración de productos.</p>
+            <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modal5">Ver más</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Proyecto 5 -->
+      <div class="modal fade" id="modal5" tabindex="-1" aria-labelledby="modal5Label" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="modal5Label">E-commerce</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <div class="row g-3 mb-3">
+                <div class="col-md-6"><img src="./assets/ecommerce/img2.png" class="img-fluid rounded" alt="Preview 1"></div>
+                <div class="col-md-6"><img src="./assets/ecommerce/img3.png" class="img-fluid rounded" alt="Preview 2"></div>
+              </div>
+              <ul>
+                <li>Administración de productos y categorías.</li>
+                <li>Integración con pasarelas de pago.</li>
+                <li>Panel de administración y gestión de usuarios.</li>
+              </ul>
+              <p>Tecnologías: Spring Boot, Angular, MySQL, Docker.</p>
+            </div>
+            <div class="modal-footer">
+              <a href="https://github.com/DaniloRiver/Ecommerce-Spring-Angular/tree/main" class="btn btn-primary" target="_blank"><i class="bi bi-github"></i> Ver Código</a>
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Proyecto 6 -->
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+          <img src="https://via.placeholder.com/400x250" class="card-img-top" alt="Recomendación de Películas">
+          <div class="card-body">
+            <div class="badges pb-2 text-end">
+              <span class="badge bg-info text-dark">React</span>
+              <span class="badge bg-success text-white">API Externa</span>
+            </div>
+            <h5 class="card-title">Sitio de Recomendación de Películas</h5>
+            <p class="card-text">Aplicación con ReactJS consumiendo API externa para mostrar información y recomendaciones de películas.</p>
+            <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modal6">Ver más</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Proyecto 6 -->
+      <div class="modal fade" id="modal6" tabindex="-1" aria-labelledby="modal6Label" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="modal6Label">Sitio de Recomendación de Películas</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <div class="row g-3 mb-3">
+                <div class="col-md-6"><img src="https://via.placeholder.com/400x250" class="img-fluid rounded" alt="Preview 1"></div>
+                <div class="col-md-6"><img src="https://via.placeholder.com/400x250" class="img-fluid rounded" alt="Preview 2"></div>
+              </div>
+              <ul>
+                <li>Visualización de información de películas con API externa.</li>
+                <li>Recomendaciones basadas en preferencias del usuario.</li>
+                <li>Interfaz moderna con ReactJS.</li>
+              </ul>
+              <p>Tecnologías: ReactJS, API externa, CSS, Bootstrap.</p>
+            </div>
+            <div class="modal-footer">
+              <a href="https://github.com/DaniloRiver/IA.git" class="btn btn-primary" target="_blank"><i class="bi bi-github"></i> Ver Código</a>
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Proyecto 7 -->
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+          <img src="https://via.placeholder.com/400x250" class="card-img-top" alt="Gestión de RRHH">
+          <div class="card-body">
+            <div class="badges pb-2 text-end">
+              <span class="badge bg-info text-dark">ReactJS</span>
+              <span class="badge bg-success text-white">Spring Boot</span>
+            </div>
+            <h5 class="card-title">Sistema de Gestión de RRHH</h5>
+            <p class="card-text">Aplicación web con Spring Boot y ReactJS para la administración eficiente de recursos humanos.</p>
+            <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modal7">Ver más</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Proyecto 7 -->
+      <div class="modal fade" id="modal7" tabindex="-1" aria-labelledby="modal7Label" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="modal7Label">Sistema de Gestión de RRHH</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <div class="row g-3 mb-3">
+                <div class="col-md-6"><img src="https://via.placeholder.com/400x250" class="img-fluid rounded" alt="Preview 1"></div>
+                <div class="col-md-6"><img src="https://via.placeholder.com/400x250" class="img-fluid rounded" alt="Preview 2"></div>
+              </div>
+              <ul>
+                <li>Gestión de empleados, roles y permisos.</li>
+                <li>Reportes de asistencia y desempeño.</li>
+                <li>Integración de frontend ReactJS con backend Spring Boot.</li>
+              </ul>
+              <p>Tecnologías: ReactJS, Spring Boot, PostgreSQL, Bootstrap.</p>
+            </div>
+            <div class="modal-footer">
+              <a href="https://github.com/DaniloRiver/IA.git" class="btn btn-primary" target="_blank"><i class="bi bi-github"></i> Ver Código</a>
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Proyecto 8 -->
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+          <img src="./assets/CursoEnLinea/laravel.png" class="card-img-top" alt="Cursos Online">
+          <div class="card-body">
+            <div class="badges pb-2 text-end">
+              <span class="badge bg-warning text-dark">Angular</span>
+              <span class="badge bg-danger text-white">Laravel 8</span>
+              <span class="badge bg-info text-dark">Vimeo</span>
+            </div>
+            <h5 class="card-title">Sistema de Cursos Online</h5>
+            <p class="card-text">Plataforma para creación y gestión de cursos online con Angular, Laravel 8 y Vimeo.</p>
+            <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modal8">Ver más</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Proyecto 8 -->
+      <div class="modal fade" id="modal8" tabindex="-1" aria-labelledby="modal8Label" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="modal8Label">Sistema de Cursos Online</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <div class="row g-3 mb-3">
+                <div class="col-md-6"><img src="./assets/CursoEnLinea/laravel5.png" class="img-fluid rounded" alt="Preview 1"></div>
+                <div class="col-md-6"><img src="./assets/CursoEnLinea/larvel3.png" class="img-fluid rounded" alt="Preview 2"></div>
+                
+              </div>
+              <ul>
+                <li>Creación y gestión de cursos online.</li>
+                <li>Integración con reproductor de videos Vimeo.</li>
+                <li>Panel de administración y control de usuarios.</li>
+              </ul>
+              <p>Tecnologías: Angular, Laravel 8, Vimeo, MySQL.</p>
+            </div>
+            <div class="modal-footer">
+              <a href="https://github.com/DaniloRiver/IA.git" class="btn btn-primary" target="_blank"><i class="bi bi-github"></i> Ver Código</a>
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+            <!-- Proyecto 9 -->
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+          <div class="col gap-3 py-2" style="display: flex; justify-content: center;">
+            <img
+              src="./assets/AppSecurity//security3.jpeg"
+              style="height: 11rem; width: 6rem;"
+              class="card-img-top"
+              alt="foto 1"
+              />
+
+              <img
+              src="./assets/AppSecurity/mapa.png";
+              style="height: 11rem; width: 6rem;"
+              class="card-img-top"
+              alt="foto 2"
+              />
+
+              <img
+              src="./assets/AppSecurity/security2.jpeg";
+              style="height: 11rem; width: 6rem;"
+              class="card-img-top"
+              alt="foto 3"
+                />
+          </div>
+          <div class="card-body">
+            <div class="badges pb-2 text-end">
+              <span class="badge bg-warning text-dark">Kotlin</span>
+              <span class="badge bg-success text-white">JetPack</span>
+              <span class="badge bg-info text-dark">Firebase</span>
+            </div>
+            <h5 class="card-title">Security Asistencia App</h5>
+            <p class="card-text">Aplicación móvil y backend con Kotlin, JetPack Compose y Firebase Database para gestión de marcado de asistencia.</p>
+            <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modal9">Ver más</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Proyecto 9 -->
+      <div class="modal fade" id="modal9" tabindex="-1" aria-labelledby="modal9Label" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="modal9Label">Security Asistencia App</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <div class="row g-3 mb-3">
+                <div class="col-md-6"><img  src="./assets/AppSecurity/mapa.png" style="height: 11rem; width: 6rem;"  alt="Preview 1"></div>
+                <div class="col-md-6"><img  src="./assets/AppSecurity/security3.jpeg" style="height: 11rem; width: 6rem;"  alt="Preview 2"></div>
+              </div>
+              <ul>
+                <li>Gestión de pedidos y entregas en tiempo real.</li>
+                <li>Integración con Kotlin, JetPack Compose, Firebase Database, Docker.</li>
+                <li>App móvil en Kotlin con notificaciones push.</li>
+              </ul>
+              <p>Tecnologías: Kotlin, JetPack Compose, Firebase Database, Docker.</p>
+            </div>
+            <div class="modal-footer">
+              <a href="https://github.com/tu-repo" class="btn btn-primary" target="_blank"><i class="bi bi-github"></i> Ver Código</a>
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+
+<!-- Certificaciones -->
+<section id="certificaciones">
+  <div class="container">
+    <h2 class="text-center mb-5">Certificaciones</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm text-center">
+          <div class="card-body">
+            <i class="bi bi-cloud-check display-5 text-primary"></i>
+            <h5 class="card-title mt-3">AWS Cloud Practitioner</h5>
+            <p class="card-text">CLF-C02 (Amazon Web Services)</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm text-center">
+          <div class="card-body">
+            <i class="bi bi-robot display-5 text-primary"></i>
+            <h5 class="card-title mt-3">Azure AI Fundamentals</h5>
+            <p class="card-text">AI-900 (Microsoft Azure)</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm text-center">
+          <div class="card-body">
+            <i class="bi bi-code-slash display-5 text-primary"></i>
+            <h5 class="card-title mt-3">Data Analyst with Python</h5>
+            <p class="card-text">DataCamp – Python para Data Science</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Fortalezas -->
+<section id="fortalezas" class="bg-light">
+  <div class="container">
+    <h2 class="text-center mb-5">Fortalezas</h2>
+    <div class="row g-4 text-center">
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <i class="bi bi-layers display-5 text-primary"></i>
+            <h5 class="mt-3">Interdisciplinario</h5>
+            <p>Conocimiento en informática y estadística.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <i class="bi bi-lightbulb display-5 text-primary"></i>
+            <h5 class="mt-3">Aprendizaje</h5>
+            <p>Mejora continua y adaptación a nuevas tecnologías.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <i class="bi bi-speedometer2 display-5 text-primary"></i>
+            <h5 class="mt-3">Optimización</h5>
+            <p>Procesos eficientes y mejoras en rendimiento.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <i class="bi bi-people display-5 text-primary"></i>
+            <h5 class="mt-3">Trabajo en Equipo</h5>
+            <p>Colaboración en entornos ágiles multidisciplinarios.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Experiencia Timeline -->
+<section id="experiencia">
+  <div class="container">
+    <h2 class="text-center mb-5">Experiencia Profesional</h2>
+    <div class="timeline">
+      <div class="timeline-item left" data-year="2022 – Presente">
+        <h5>ADEGEA / CDS Consultores — Fullstack Developer</h5>
+        <ul>
+          <li>Creación de páginas web interactivas para ONGs y consultoras.</li>
+          <li>Mapas interactivos con Google Maps y Leaflet.</li>
+          <li>Apps móviles en Kotlin/Jetpack.</li>
+          <li>APIs RESTful e integración de sistemas.</li>
+        </ul>
+      </div>
+      <div class="timeline-item right" data-year="2017 – 2022">
+        <h5>CDS Consultores — Analista de Datos</h5>
+        <ul>
+          <li>ETL, limpieza y análisis de datos con Python y SQL.</li>
+          <li>Dashboards en Power BI.</li>
+          <li>Modelos ML (KNN, SVM, Random Forest, XGBoost).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Educación Timeline -->
+<section id="educacion" class="bg-light">
+  <div class="container">
+    <h2 class="text-center mb-5">Educación</h2>
+    <div class="timeline">
+      <div class="timeline-item left" data-year="2025">
+        <h5>Diplomado en Servidores GIS – CAEG</h5>
+      </div>
+      <div class="timeline-item right" data-year="2025">
+        <h5>Diplomado en Gestión del Riesgo Crediticio – Univ. de la Florida</h5>
+      </div>
+      <div class="timeline-item left" data-year="2024">
+        <h5>Ingeniería Informática – Universidad Metropolitana de Honduras</h5>
+      </div>
+      <div class="timeline-item right" data-year="2023">
+        <h5>Máster en Inteligencia Artificial y Big Data – Universidad Isabel I / Structuralia</h5>
+      </div>
+      <div class="timeline-item left" data-year="2022">
+        <h5>Licenciatura en Matemáticas (Estadística) – UNAH</h5>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contacto -->
+<section id="contacto">
+  <div class="container text-center">
+    <h2 class="mb-5">Contacto</h2>
+    <p><i class="bi bi-envelope"></i> <a href="mailto:rivera.informatica17@gmail.com">rivera.informatica17@gmail.com</a></p>
+    <p><i class="bi bi-telephone"></i> +504 9492-7229</p>
+    <p><i class="bi bi-linkedin"></i> <a href="https://www.linkedin.com/in/danilorivera17" target="_blank">LinkedIn</a> | 
+       <i class="bi bi-github"></i> <a href="https://github.com/danilodev" target="_blank">GitHub</a></p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>&copy; 2025 José Danilo Rivera | Full Stack Developer & Data Analyst</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const toggle = document.getElementById('themeToggle');
+  const icon = document.getElementById('themeIcon');
+  toggle.addEventListener('click', () => {
+    const currentTheme = document.body.getAttribute('data-theme');
+    if (currentTheme === 'dark') {
+      document.body.removeAttribute('data-theme');
+      icon.classList.replace('bi-sun', 'bi-moon');
+    } else {
+      document.body.setAttribute('data-theme', 'dark');
+      icon.classList.replace('bi-moon', 'bi-sun');
+    }
+  });
+
+  // Timeline animado
+  const items = document.querySelectorAll('.timeline-item');
+  function isInViewport(el) {
+    const rect = el.getBoundingClientRect();
+    return rect.top <= window.innerHeight - 50;
+  }
+  function animateTimeline() {
+    items.forEach(item => {
+      if (isInViewport(item)) item.classList.add('visible');
+    });
+  }
+  window.addEventListener('scroll', animateTimeline);
+  window.addEventListener('load', animateTimeline);
+</script>
+</body>
+</html>
