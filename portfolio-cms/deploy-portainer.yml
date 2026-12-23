@@ -1,0 +1,27 @@
+version: "3.7"
+
+services:
+  portfolio-cms:
+    image: mudvainehn/portafolio-cms:latest
+    networks:
+      - daniloriveranet
+    env_file:
+      - /root/portfolio.env
+    deploy:
+      mode: replicated
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == manager
+      labels:
+        - traefik.enable=true
+        - traefik.docker.network=daniloriveranet
+        - traefik.http.routers.portfolio-cms.rule=Host(`portafoliodanilorivera.riv-dev.es`)
+        - traefik.http.routers.portfolio-cms.entrypoints=websecure
+        - traefik.http.routers.portfolio-cms.tls.certresolver=letsencryptresolver
+        - traefik.http.services.portfolio-cms.loadbalancer.server.port=3000
+
+networks:
+  daniloriveranet:
+    external: true
+    name: daniloriveranet

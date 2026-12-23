@@ -3,109 +3,333 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' https://cdn.jsdelivr.net https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net https://fonts.gstatic.com data:; img-src 'self' https: data:; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests">
   <title>Portafolio | José Danilo Rivera</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
   <style>
-    :root {
-      --bs-body-bg: #ffffff;
-      --bs-body-color: #212529;
-      --bs-primary: #0d6efd;
-    }
-    [data-theme="dark"] {
-      --bs-body-bg: #121212;
-      --bs-body-color: #e0e0e0;
-      --bs-primary: #0d6efd;
-    }
-    body {
-      background-color: var(--bs-body-bg);
-      color: var(--bs-body-color);
-      font-family: 'Segoe UI', sans-serif;
-      scroll-behavior: smooth;
-      transition: all 0.3s ease;
-    }
-    header {
-      background: linear-gradient(135deg, var(--bs-primary), #0a58ca);
-      color: #fff;
-      padding: 100px 0;
-      text-align: center;
-    }
-    header h1 { font-size: 3rem; font-weight: bold; }
-    section { padding: 80px 0; }
-    .card { transition: transform 0.3s ease, background 0.3s ease; }
-    .card:hover { transform: translateY(-5px); }
-    footer {
-      background: #212529;
-      color: #aaa;
-      text-align: center;
-      padding: 30px 0;
-    }
-    [data-theme="dark"] footer { background: #000; color: #888; }
-    .theme-toggle { cursor: pointer; border: none; background: transparent; font-size: 1.5rem; color: #fff; }
+    @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Space+Grotesk:wght@600;700&display=swap');
 
-    /* Timeline 2-column */
+    :root {
+      --bs-body-bg: #f4f7f8;
+      --bs-body-color: #17313b;
+      --bs-primary: #1e8aa2;
+      --surface-1: #ffffff;
+      --surface-2: #edf4f6;
+      --line-soft: rgba(23, 49, 59, 0.12);
+      --line-strong: rgba(23, 49, 59, 0.2);
+    }
+
+    [data-theme="dark"] {
+      --bs-body-bg: #0f171b;
+      --bs-body-color: #e3eef2;
+      --bs-primary: #2cb0ca;
+      --surface-1: #16232a;
+      --surface-2: #20333d;
+      --line-soft: rgba(227, 238, 242, 0.16);
+      --line-strong: rgba(227, 238, 242, 0.28);
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 18% 5%, rgba(30, 138, 162, 0.12), transparent 38%),
+        radial-gradient(circle at 88% 35%, rgba(34, 168, 120, 0.08), transparent 42%),
+        var(--bs-body-bg);
+      color: var(--bs-body-color);
+      font-family: 'Manrope', sans-serif;
+      scroll-behavior: smooth;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      padding-top: 72px;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    .navbar-brand {
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.01em;
+    }
+
+    .navbar.bg-dark {
+      background: rgba(7, 26, 33, 0.94) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-link {
+      font-weight: 600;
+    }
+
+    header {
+      position: relative;
+      background: linear-gradient(135deg, #14546a, #1e8aa2);
+      color: #fff;
+      padding: 96px 0 84px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(255, 255, 255, 0.08), transparent 45%);
+      pointer-events: none;
+    }
+
+    header h1 {
+      font-size: clamp(2rem, 4.5vw, 3.4rem);
+      font-weight: 700;
+    }
+
+    header p {
+      max-width: 760px;
+      margin: 0.9rem auto 0;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      opacity: 0.95;
+    }
+
+    section {
+      padding: 74px 0;
+      scroll-margin-top: 80px;
+    }
+
+    .bg-light {
+      background-color: var(--surface-2) !important;
+    }
+
+    .card {
+      background: var(--surface-1);
+      border: 1px solid var(--line-soft);
+      border-radius: 16px;
+      transition: transform 0.24s ease, border-color 0.24s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--line-strong);
+    }
+
+    .ai-clickable,
+    .cert-clickable {
+      cursor: pointer;
+    }
+
+    .ai-clickable:focus-visible,
+    .cert-clickable:focus-visible {
+      outline: 2px solid var(--bs-primary);
+      outline-offset: 2px;
+    }
+
+    .card-img-top {
+      height: 210px;
+      object-fit: cover;
+    }
+
+    .theme-toggle {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      font-size: 1.4rem;
+      color: #fff;
+    }
+
+    .project-shot-grid {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      padding: 0.9rem;
+      border-bottom: 1px solid var(--line-soft);
+      flex-wrap: wrap;
+      background: var(--surface-2);
+      border-radius: 16px 16px 0 0;
+    }
+
+    .project-shot {
+      width: 5.9rem;
+      height: 11rem;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--line-soft);
+      background: #fff;
+    }
+
+    .project-modal-shot {
+      width: 100%;
+      max-height: 290px;
+      object-fit: contain;
+      background: var(--surface-2);
+      border: 1px solid var(--line-soft);
+    }
+
+    .cert-thumb {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--line-soft);
+      background: var(--surface-2);
+    }
+
     .timeline {
       position: relative;
       margin: 2rem 0;
       padding: 0;
     }
+
     .timeline::before {
       content: '';
       position: absolute;
       top: 0;
       left: 50%;
       transform: translateX(-50%);
-      width: 4px;
+      width: 3px;
       height: 100%;
       background: var(--bs-primary);
     }
+
     .timeline-item {
       position: relative;
       width: 50%;
       padding: 1rem 2rem;
-      box-sizing: border-box;
       opacity: 0;
-      transform: translateY(50px);
+      transform: translateY(45px);
       transition: all 0.6s ease-in-out;
     }
-    .timeline-item.left { left: 0; text-align: right; }
-    .timeline-item.right { left: 50%; }
+
+    .timeline-item.left {
+      left: 0;
+      text-align: right;
+    }
+
+    .timeline-item.right {
+      left: 50%;
+    }
+
     .timeline-item::before {
       content: attr(data-year);
       position: absolute;
       top: 1rem;
-      font-weight: bold;
+      font-weight: 700;
       color: var(--bs-primary);
+      font-size: 0.95rem;
     }
-    .timeline-item.left::before { right: -130px; }
-    .timeline-item.right::before { left: -130px; }
+
+    .timeline-item.left::before {
+      right: -135px;
+    }
+
+    .timeline-item.right::before {
+      left: -135px;
+    }
+
     .timeline-item::after {
       content: '';
       position: absolute;
-      top: 1.5rem;
-      width: 16px;
-      height: 16px;
+      top: 1.4rem;
+      width: 14px;
+      height: 14px;
       background: var(--bs-primary);
       border-radius: 50%;
       z-index: 1;
     }
-    .timeline-item.left::after { right: -8px; }
-    .timeline-item.right::after { left: -8px; }
+
+    .timeline-item.left::after {
+      right: -7px;
+    }
+
+    .timeline-item.right::after {
+      left: -7px;
+    }
+
     .timeline-item.visible {
       opacity: 1;
       transform: translateY(0);
     }
 
+    footer {
+      background: #0a1c24;
+      color: #a5b7bf;
+      text-align: center;
+      padding: 30px 0;
+    }
+
+    [data-theme="dark"] footer {
+      background: #070d10;
+      color: #8397a0;
+    }
+
+    @media (max-width: 992px) {
+      .navbar-nav {
+        padding-top: 0.65rem;
+      }
+
+      .nav-item .theme-toggle {
+        margin-left: 0 !important;
+      }
+    }
+
     @media (max-width: 768px) {
-      .timeline-item, .timeline-item.left, .timeline-item.right {
+      body {
+        padding-top: 66px;
+      }
+
+      section {
+        padding: 62px 0;
+      }
+
+      header {
+        padding: 72px 0 64px;
+      }
+
+      header .btn {
+        width: 100%;
+        margin-bottom: 0.7rem;
+      }
+
+      .card-img-top {
+        height: 185px;
+      }
+
+      .project-shot {
+        width: 5.2rem;
+        height: 9.6rem;
+      }
+
+      .timeline::before {
+        left: 16px;
+        transform: none;
+      }
+
+      .timeline-item,
+      .timeline-item.left,
+      .timeline-item.right {
         width: 100%;
         left: 0;
         text-align: left;
-        padding-left: 3rem;
-        padding-right: 1rem;
+        padding: 0.8rem 0 1.2rem 2.7rem;
       }
-      .timeline-item::before { left: -120px; text-align: left; }
-      .timeline-item::after { left: -8px; }
+
+      .timeline-item::before,
+      .timeline-item.left::before,
+      .timeline-item.right::before {
+        left: 2.7rem;
+        top: -0.1rem;
+      }
+
+      .timeline-item::after,
+      .timeline-item.left::after,
+      .timeline-item.right::after {
+        left: 10px;
+        top: 0.35rem;
+      }
+
+      #contacto p {
+        line-height: 1.75;
+      }
     }
   </style>
 </head>
@@ -145,7 +369,7 @@
     <p>Ingeniero Informático | Lic. en Matemáticas | Full Stack Developer & Data Analyst</p>
     <div class="mt-3">
       <a href="#proyectos" class="btn btn-light btn-lg me-2">Ver Proyectos</a>
-      <a href="../Portafolio/assets/CV/Cv_JoseRivera.pdf" download class="btn btn-outline-light btn-lg">Descargar CV</a>
+      <a href="./assets/Cv_JoseRivera.pdf" download class="btn btn-outline-light btn-lg">Descargar CV</a>
     </div>
   </div>
 
@@ -206,73 +430,9 @@
 <section id="data-ai">
   <div class="container">
     <h2 class="text-center mb-5">Data Science & AI</h2>
-    <div class="row g-4">
-
-      <!-- Proyecto ML -->
-      <div class="col-md-4">
-        <div class="card shadow-sm h-100">
-          <img src="https://images.unsplash.com/photo-1612831661035-f8d0c2ff8e76?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMjA3fDB8MHxzZWFyY2h8MTR8fG1hY2hpbmUlMjBsZWFybmluZ3xlbnwwfHwwfHw%3D&ixlib=rb-4.0.3&q=80&w=400" 
-               class="card-img-top" alt="Machine Learning">
-          <div class="card-body">
-            <div class="badges pb-2 text-end">
-              <span class="badge bg-primary text-white">Python</span>
-              <span class="badge bg-success text-white">Scikit-Learn</span>
-            </div>
-            <h5 class="card-title">Machine Learning</h5>
-            <p class="card-text">Modelos de clasificación y regresión aplicados a datos reales con pipelines de Python.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Proyecto Deep Learning -->
-      <div class="col-md-4">
-        <div class="card shadow-sm h-100">
-          <img src="https://images.unsplash.com/photo-1612831455548-c7fa9357d882?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMjA3fDB8MHxzZWFyY2h8NXx8ZGVlcCUyMGxlYXJuaW5nfGVufDB8fDB8fA%3D%3D&ixlib=rb-4.0.3&q=80&w=400" 
-               class="card-img-top" alt="Deep Learning">
-          <div class="card-body">
-            <div class="badges pb-2 text-end">
-              <span class="badge bg-primary text-white">Python</span>
-              <span class="badge bg-danger text-white">TensorFlow</span>
-            </div>
-            <h5 class="card-title">Deep Learning</h5>
-            <p class="card-text">Redes neuronales y modelos de visión computacional para clasificación y detección de patrones.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Proyecto Modelos -->
-      <div class="col-md-4">
-        <div class="card shadow-sm h-100">
-          <img src="https://images.unsplash.com/photo-1612831203523-f52dbd3a0f6c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMjA3fDB8MHxzZWFyY2h8N3x8ZGF0YSUyMG1vZGVsc3xlbnwwfHwwfHw%3D&ixlib=rb-4.0.3&q=80&w=400" 
-               class="card-img-top" alt="Modelos de Datos">
-          <div class="card-body">
-            <div class="badges pb-2 text-end">
-              <span class="badge bg-warning text-dark">Python</span>
-              <span class="badge bg-info text-dark">XGBoost</span>
-            </div>
-            <h5 class="card-title">Modelos Predictivos</h5>
-            <p class="card-text">Construcción de modelos de predicción, validación cruzada y optimización de hiperparámetros.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Proyecto n8n -->
-      <div class="col-md-4">
-        <div class="card shadow-sm h-100">
-          <img src="https://images.unsplash.com/photo-1605902711622-cfb43c4437b7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMjA3fDB8MHxzZWFyY2h8M3x8YXV0b21hdGlvbiUyMHdvcmtmbG93fGVufDB8fDB8fA%3D%3D&ixlib=rb-4.0.3&q=80&w=400" 
-               class="card-img-top" alt="Automatización n8n">
-          <div class="card-body">
-            <div class="badges pb-2 text-end">
-              <span class="badge bg-success text-white">n8n</span>
-              <span class="badge bg-primary text-white">Workflows</span>
-            </div>
-            <h5 class="card-title">Automatización</h5>
-            <p class="card-text">Integración de flujos de trabajo y procesos con n8n para eficiencia operativa.</p>
-          </div>
-        </div>
-      </div>
-
-    </div>
+    <p class="text-center mb-4">Agrega nuevos proyectos con <code>addAiProject({...})</code> o editando <code>seedAiProjects</code>. Presets disponibles en <code>aiBadgePresets</code>: <code>python</code>, <code>tensorflow</code>, <code>sklearn</code>, <code>xgboost</code>, <code>n8n</code>, <code>sql</code>, <code>deployment</code>, <code>analytics</code>.</p>
+    <div class="row g-4" id="aiProjectsGrid"></div>
+    <div id="aiProjectsModals"></div>
   </div>
 </section>
 
@@ -321,7 +481,7 @@
               <p>Tecnologías: Angular, Spring Boot, PostgreSQL, Docker.</p>
             </div>
             <div class="modal-footer">
-              <a href="https://github.com/tu-repo" class="btn btn-primary" target="_blank"><i class="bi bi-github"></i> Ver Código</a>
+              <a href="https://github.com/tu-repo" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i> Ver Código</a>
               <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
             </div>
           </div>
@@ -366,7 +526,7 @@
               <p>Tecnologías: Angular, GeoServer, PostGIS, OpenLayers.</p>
             </div>
             <div class="modal-footer">
-              <a href="https://github.com/DaniloRiver/Geoportal/tree/master" class="btn btn-primary" target="_blank"><i class="bi bi-box-arrow-up-right"></i> Demo</a>
+              <a href="https://github.com/DaniloRiver/Geoportal/tree/master" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><i class="bi bi-box-arrow-up-right"></i> Demo</a>
               <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
             </div>
           </div>
@@ -410,7 +570,7 @@
               <p>Tecnologías: Kotlin, Spring Boot, PostgreSQL, API RESTful.</p>
             </div>
             <div class="modal-footer">
-              <a href="https://github.com/tu-repo" class="btn btn-primary" target="_blank"><i class="bi bi-github"></i> Ver Código</a>
+              <a href="https://github.com/tu-repo" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i> Ver Código</a>
               <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
             </div>
           </div>
@@ -420,27 +580,24 @@
       <!-- Proyecto 4 -->
       <div class="col-md-4">
         <div class="card shadow-sm h-100">
-           <div class="col gap-3 py-2" style="display: flex; justify-content: center;">
+           <div class="project-shot-grid">
             <img
               src="./assets/appDelivery/imag1.png"
-              style="height: 11rem; width: 6rem;"
-              class="card-img-top"
+              class="project-shot"
               alt="foto 1"
               />
 
               <img
-              src="./assets/appDelivery/imag2.png";
-              style="height: 11rem; width: 6rem;"
-              class="card-img-top"
+              src="./assets/appDelivery/imag2.png"
+              class="project-shot"
               alt="foto 2"
               />
 
               <img
-              src="./assets/appDelivery/imag3.png";
-              style="height: 11rem; width: 6rem;"
-              class="card-img-top"
+              src="./assets/appDelivery/imag3.png"
+              class="project-shot"
               alt="foto 3"
-                />
+                 />
            </div>
 
           <div class="card-body">
@@ -466,10 +623,10 @@
       <div class="modal-body">
         <div class="row g-3 mb-3">
           <div class="col-12 col-md-6">
-            <img src="./assets/appDelivery/imag4.png" class="img-fluid rounded" alt="Preview 1" style="object-fit: contain; width: 100%;">
+            <img src="./assets/appDelivery/imag4.png" class="img-fluid rounded project-modal-shot" alt="Preview 1">
           </div>
           <div class="col-12 col-md-6">
-            <img src="./assets/appDelivery/imag1.png" class="img-fluid rounded" alt="Preview 4" style="object-fit: contain; width: 100%;">
+            <img src="./assets/appDelivery/imag1.png" class="img-fluid rounded project-modal-shot" alt="Preview 4">
           </div>
         </div>
 
@@ -481,7 +638,7 @@
         <p>Tecnologías: Kotlin, Node.js, PostgreSQL, Docker.</p>
       </div>
       <div class="modal-footer">
-        <a href="https://github.com/tu-repo" class="btn btn-primary" target="_blank">
+        <a href="https://github.com/tu-repo" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
           <i class="bi bi-github"></i> Ver Código
         </a>
         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
@@ -530,7 +687,7 @@
               <p>Tecnologías: Spring Boot, Angular, MySQL, Docker.</p>
             </div>
             <div class="modal-footer">
-              <a href="https://github.com/DaniloRiver/Ecommerce-Spring-Angular/tree/main" class="btn btn-primary" target="_blank"><i class="bi bi-github"></i> Ver Código</a>
+              <a href="https://github.com/DaniloRiver/Ecommerce-Spring-Angular/tree/main" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i> Ver Código</a>
               <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
             </div>
           </div>
@@ -574,7 +731,7 @@
               <p>Tecnologías: ReactJS, API externa, CSS, Bootstrap.</p>
             </div>
             <div class="modal-footer">
-              <a href="https://github.com/DaniloRiver/IA.git" class="btn btn-primary" target="_blank"><i class="bi bi-github"></i> Ver Código</a>
+              <a href="https://github.com/DaniloRiver/IA.git" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i> Ver Código</a>
               <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
             </div>
           </div>
@@ -618,7 +775,7 @@
               <p>Tecnologías: ReactJS, Spring Boot, PostgreSQL, Bootstrap.</p>
             </div>
             <div class="modal-footer">
-              <a href="https://github.com/DaniloRiver/IA.git" class="btn btn-primary" target="_blank"><i class="bi bi-github"></i> Ver Código</a>
+              <a href="https://github.com/DaniloRiver/IA.git" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i> Ver Código</a>
               <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
             </div>
           </div>
@@ -664,7 +821,7 @@
               <p>Tecnologías: Angular, Laravel 8, Vimeo, MySQL.</p>
             </div>
             <div class="modal-footer">
-              <a href="https://github.com/DaniloRiver/IA.git" class="btn btn-primary" target="_blank"><i class="bi bi-github"></i> Ver Código</a>
+              <a href="https://github.com/DaniloRiver/IA.git" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i> Ver Código</a>
               <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
             </div>
           </div>
@@ -674,28 +831,25 @@
             <!-- Proyecto 9 -->
       <div class="col-md-4">
         <div class="card shadow-sm h-100">
-          <div class="col gap-3 py-2" style="display: flex; justify-content: center;">
+          <div class="project-shot-grid">
             <img
-              src="./assets/AppSecurity//security3.jpeg"
-              style="height: 11rem; width: 6rem;"
-              class="card-img-top"
+              src="./assets/AppSecurity/security3.jpeg"
+              class="project-shot"
               alt="foto 1"
               />
 
               <img
-              src="./assets/AppSecurity/mapa.png";
-              style="height: 11rem; width: 6rem;"
-              class="card-img-top"
+              src="./assets/AppSecurity/mapa.png"
+              class="project-shot"
               alt="foto 2"
               />
 
               <img
-              src="./assets/AppSecurity/security2.jpeg";
-              style="height: 11rem; width: 6rem;"
-              class="card-img-top"
+              src="./assets/AppSecurity/security2.jpeg"
+              class="project-shot"
               alt="foto 3"
-                />
-          </div>
+                 />
+           </div>
           <div class="card-body">
             <div class="badges pb-2 text-end">
               <span class="badge bg-warning text-dark">Kotlin</span>
@@ -719,8 +873,8 @@
             </div>
             <div class="modal-body">
               <div class="row g-3 mb-3">
-                <div class="col-md-6"><img  src="./assets/AppSecurity/mapa.png" style="height: 11rem; width: 6rem;"  alt="Preview 1"></div>
-                <div class="col-md-6"><img  src="./assets/AppSecurity/security3.jpeg" style="height: 11rem; width: 6rem;"  alt="Preview 2"></div>
+                <div class="col-md-6"><img src="./assets/AppSecurity/mapa.png" class="img-fluid rounded project-modal-shot" alt="Preview 1"></div>
+                <div class="col-md-6"><img src="./assets/AppSecurity/security3.jpeg" class="img-fluid rounded project-modal-shot" alt="Preview 2"></div>
               </div>
               <ul>
                 <li>Gestión de pedidos y entregas en tiempo real.</li>
@@ -730,7 +884,7 @@
               <p>Tecnologías: Kotlin, JetPack Compose, Firebase Database, Docker.</p>
             </div>
             <div class="modal-footer">
-              <a href="https://github.com/tu-repo" class="btn btn-primary" target="_blank"><i class="bi bi-github"></i> Ver Código</a>
+              <a href="https://github.com/tu-repo" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i> Ver Código</a>
               <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
             </div>
           </div>
@@ -749,35 +903,9 @@
 <section id="certificaciones">
   <div class="container">
     <h2 class="text-center mb-5">Certificaciones</h2>
-    <div class="row g-4">
-      <div class="col-md-4">
-        <div class="card h-100 shadow-sm text-center">
-          <div class="card-body">
-            <i class="bi bi-cloud-check display-5 text-primary"></i>
-            <h5 class="card-title mt-3">AWS Cloud Practitioner</h5>
-            <p class="card-text">CLF-C02 (Amazon Web Services)</p>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="card h-100 shadow-sm text-center">
-          <div class="card-body">
-            <i class="bi bi-robot display-5 text-primary"></i>
-            <h5 class="card-title mt-3">Azure AI Fundamentals</h5>
-            <p class="card-text">AI-900 (Microsoft Azure)</p>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="card h-100 shadow-sm text-center">
-          <div class="card-body">
-            <i class="bi bi-code-slash display-5 text-primary"></i>
-            <h5 class="card-title mt-3">Data Analyst with Python</h5>
-            <p class="card-text">DataCamp – Python para Data Science</p>
-          </div>
-        </div>
-      </div>
-    </div>
+    <p class="text-center mb-4">Haz clic en cada tarjeta para ver imagenes de certificados y repositorios por area. Puedes agregar nuevas certificaciones editando <code>seedCertifications</code>.</p>
+    <div class="row g-4" id="certificationsGrid"></div>
+    <div id="certificationsModals"></div>
   </div>
 </section>
 
@@ -882,8 +1010,8 @@
     <h2 class="mb-5">Contacto</h2>
     <p><i class="bi bi-envelope"></i> <a href="mailto:rivera.informatica17@gmail.com">rivera.informatica17@gmail.com</a></p>
     <p><i class="bi bi-telephone"></i> +504 9492-7229</p>
-    <p><i class="bi bi-linkedin"></i> <a href="https://www.linkedin.com/in/danilorivera17" target="_blank">LinkedIn</a> | 
-       <i class="bi bi-github"></i> <a href="https://github.com/danilodev" target="_blank">GitHub</a></p>
+    <p><i class="bi bi-linkedin"></i> <a href="https://www.linkedin.com/in/danilorivera17" target="_blank" rel="noopener noreferrer">LinkedIn</a> | 
+       <i class="bi bi-github"></i> <a href="https://github.com/danilodev" target="_blank" rel="noopener noreferrer">GitHub</a></p>
   </div>
 </section>
 
@@ -907,6 +1035,359 @@
     }
   });
 
+  const certifications = [];
+
+  function normalizeCertification(cert) {
+    return {
+      title: cert.title || 'Certificacion',
+      issuer: cert.issuer || 'Proveedor',
+      area: cert.area || 'General',
+      icon: cert.icon || 'bi-award',
+      description: cert.description || 'Certificacion tecnica del area.',
+      images: Array.isArray(cert.images) && cert.images.length > 0
+        ? cert.images
+        : [{ src: 'https://via.placeholder.com/900x600?text=Certificacion', alt: cert.title || 'Certificacion' }],
+      repos: Array.isArray(cert.repos) ? cert.repos : []
+    };
+  }
+
+  function addCertification(certification) {
+    certifications.push(normalizeCertification(certification));
+    renderCertifications();
+  }
+
+  window.addCertification = addCertification;
+
+  const seedCertifications = [
+    {
+      title: 'AWS Cloud Practitioner',
+      issuer: 'CLF-C02 (Amazon Web Services)',
+      area: 'Cloud',
+      icon: 'bi-cloud-check',
+      description: 'Fundamentos de nube, arquitectura, seguridad basica y modelos de costos en AWS.',
+      images: [
+        { src: 'https://via.placeholder.com/900x600?text=AWS+Certificado+1', alt: 'Certificado AWS 1' },
+        { src: 'https://via.placeholder.com/900x600?text=AWS+Certificado+2', alt: 'Certificado AWS 2' }
+      ],
+      repos: [
+        { label: 'Repo Cloud Labs', url: 'https://github.com/danilodev' },
+        { label: 'Demo VPS Cloud', url: '' }
+      ]
+    },
+    {
+      title: 'Azure AI Fundamentals',
+      issuer: 'AI-900 (Microsoft Azure)',
+      area: 'AI',
+      icon: 'bi-robot',
+      description: 'Conceptos de inteligencia artificial, vision, NLP y modelos de ML en servicios Azure.',
+      images: [
+        { src: 'https://via.placeholder.com/900x600?text=Azure+AI+Certificado+1', alt: 'Certificado Azure AI 1' },
+        { src: 'https://via.placeholder.com/900x600?text=Azure+AI+Certificado+2', alt: 'Certificado Azure AI 2' }
+      ],
+      repos: [
+        { label: 'Repo AI Practice', url: 'https://github.com/danilodev' },
+        { label: 'Demo VPS AI', url: '' }
+      ]
+    },
+    {
+      title: 'Data Analyst with Python',
+      issuer: 'DataCamp - Python para Data Science',
+      area: 'Data Analytics',
+      icon: 'bi-bar-chart',
+      description: 'Analisis exploratorio, limpieza de datos, visualizacion y estadistica aplicada con Python.',
+      images: [
+        { src: 'https://via.placeholder.com/900x600?text=DataCamp+Certificado+1', alt: 'Certificado Data Analyst 1' },
+        { src: 'https://via.placeholder.com/900x600?text=DataCamp+Certificado+2', alt: 'Certificado Data Analyst 2' }
+      ],
+      repos: [
+        { label: 'Repo Data Projects', url: 'https://github.com/danilodev' },
+        { label: 'Demo VPS Data', url: '' }
+      ]
+    }
+  ];
+
+  seedCertifications.forEach(certification => certifications.push(normalizeCertification(certification)));
+
+  function renderCertifications() {
+    const grid = document.getElementById('certificationsGrid');
+    const modals = document.getElementById('certificationsModals');
+    if (!grid || !modals) return;
+
+    grid.innerHTML = '';
+    modals.innerHTML = '';
+
+    certifications.forEach((cert, index) => {
+      const modalId = `modalCert${index + 1}`;
+
+      grid.insertAdjacentHTML(
+        'beforeend',
+        `
+          <div class="col-md-4">
+            <div class="card h-100 shadow-sm text-center cert-clickable" data-bs-toggle="modal" data-bs-target="#${modalId}" role="button" tabindex="0" aria-label="Abrir detalle de ${cert.title}">
+              <div class="card-body d-flex flex-column">
+                <i class="bi ${cert.icon} display-5 text-primary"></i>
+                <h5 class="card-title mt-3">${cert.title}</h5>
+                <p class="card-text mb-2">${cert.issuer}</p>
+                <span class="badge bg-light text-dark border mx-auto">${cert.area}</span>
+                <button class="btn btn-primary btn-sm mt-3" type="button">Ver evidencias</button>
+              </div>
+            </div>
+          </div>
+        `
+      );
+
+      const imagesHtml = cert.images
+        .map(image => `<div class="col-md-6"><img src="${image.src}" class="cert-thumb" alt="${image.alt || cert.title}"></div>`)
+        .join('');
+
+      const reposHtml = cert.repos.length > 0
+        ? cert.repos.map(repo => repo.url
+          ? `<a href="${repo.url}" class="btn btn-outline-primary" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i> ${repo.label}</a>`
+          : `<a href="#" class="btn btn-outline-primary disabled" aria-disabled="true"><i class="bi bi-hdd-network"></i> ${repo.label} (pendiente)</a>`
+        ).join(' ')
+        : '<span class="text-muted">Sin repositorios registrados aun.</span>';
+
+      modals.insertAdjacentHTML(
+        'beforeend',
+        `
+          <div class="modal fade" id="${modalId}" tabindex="-1" aria-labelledby="${modalId}Label" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h5 class="modal-title" id="${modalId}Label">${cert.title}</h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                  <p class="mb-3">${cert.description}</p>
+                  <div class="row g-3 mb-3">${imagesHtml}</div>
+                  <p class="mb-2"><strong>Repositorios del area:</strong></p>
+                  <div class="d-flex flex-wrap gap-2">${reposHtml}</div>
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      );
+    });
+
+    bindCertCardKeyEvents();
+  }
+
+  function bindCertCardKeyEvents() {
+    const certCards = document.querySelectorAll('.cert-clickable');
+    certCards.forEach(card => {
+      card.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          card.click();
+        }
+      });
+    });
+  }
+
+  renderCertifications();
+
+  const aiBadgePresets = {
+    python: 'bg-primary text-white',
+    tensorflow: 'bg-danger text-white',
+    sklearn: 'bg-success text-white',
+    xgboost: 'bg-info text-dark',
+    n8n: 'bg-success text-white',
+    sql: 'bg-secondary text-white',
+    deployment: 'bg-dark text-white',
+    analytics: 'bg-warning text-dark'
+  };
+
+  const aiProjects = [];
+
+  const aiToneAliases = {
+    scikit: 'sklearn',
+    'scikit-learn': 'sklearn',
+    tensorflow: 'tensorflow',
+    xgboost: 'xgboost',
+    python: 'python',
+    n8n: 'n8n',
+    postgres: 'sql',
+    postgresql: 'sql',
+    mysql: 'sql',
+    sql: 'sql',
+    workflow: 'deployment',
+    webhooks: 'deployment',
+    deploy: 'deployment',
+    analytics: 'analytics'
+  };
+
+  function inferBadgeTone(label) {
+    const normalized = String(label || '').toLowerCase();
+    return aiToneAliases[normalized] || aiToneAliases[normalized.replace(/\s+/g, '')] || 'analytics';
+  }
+
+  function normalizeAiProject(project) {
+    const stack = Array.isArray(project.stack) ? project.stack : [];
+    const fallbackBadges = stack.slice(0, 2).map(item => ({
+      label: item,
+      tone: inferBadgeTone(item)
+    }));
+
+    return {
+      title: project.title || 'Nuevo proyecto AI',
+      image: project.image || 'https://via.placeholder.com/1200x750?text=AI+Project',
+      cardDescription: project.cardDescription || 'Proyecto de Data & AI en desarrollo.',
+      shortDescription: project.shortDescription || project.cardDescription || 'Proyecto de Data & AI en desarrollo.',
+      stack,
+      githubUrl: project.githubUrl || 'https://github.com/danilodev',
+      vpsUrl: project.vpsUrl || '',
+      badges: Array.isArray(project.badges) && project.badges.length > 0 ? project.badges : fallbackBadges
+    };
+  }
+
+  function addAiProject(project) {
+    aiProjects.push(normalizeAiProject(project));
+    renderAiProjects();
+  }
+
+  window.addAiProject = addAiProject;
+
+  const seedAiProjects = [
+    {
+      title: 'Machine Learning',
+      image: 'https://images.unsplash.com/photo-1612831661035-f8d0c2ff8e76?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1200',
+      cardDescription: 'Modelos de clasificacion y regresion aplicados a datos reales con pipelines de Python.',
+      shortDescription: 'Proyecto enfocado en clasificacion y regresion para apoyar decisiones con datos estructurados.',
+      stack: ['Python', 'Pandas', 'Scikit-Learn', 'Jupyter'],
+      githubUrl: 'https://github.com/danilodev',
+      vpsUrl: '',
+      badges: [
+        { label: 'Python', tone: 'python' },
+        { label: 'Scikit-Learn', tone: 'sklearn' }
+      ]
+    },
+    {
+      title: 'Deep Learning',
+      image: 'https://images.unsplash.com/photo-1612831455548-c7fa9357d882?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1200',
+      cardDescription: 'Redes neuronales y modelos de vision computacional para clasificacion y deteccion de patrones.',
+      shortDescription: 'Modelo de redes neuronales para identificar patrones complejos en imagenes y series de datos.',
+      stack: ['Python', 'TensorFlow', 'NumPy', 'Matplotlib'],
+      githubUrl: 'https://github.com/danilodev',
+      vpsUrl: '',
+      badges: [
+        { label: 'Python', tone: 'python' },
+        { label: 'TensorFlow', tone: 'tensorflow' }
+      ]
+    },
+    {
+      title: 'Modelos Predictivos',
+      image: 'https://images.unsplash.com/photo-1612831203523-f52dbd3a0f6c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1200',
+      cardDescription: 'Construccion de modelos de prediccion, validacion cruzada y optimizacion de hiperparametros.',
+      shortDescription: 'Entrenamiento y validacion de modelos para scoring y prediccion con datos historicos.',
+      stack: ['Python', 'XGBoost', 'Scikit-Learn', 'SQL'],
+      githubUrl: 'https://github.com/danilodev',
+      vpsUrl: '',
+      badges: [
+        { label: 'Python', tone: 'analytics' },
+        { label: 'XGBoost', tone: 'xgboost' }
+      ]
+    },
+    {
+      title: 'Automatizacion con n8n',
+      image: 'https://images.unsplash.com/photo-1605902711622-cfb43c4437b7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1200',
+      cardDescription: 'Integracion de flujos de trabajo y procesos con n8n para eficiencia operativa.',
+      shortDescription: 'Automatizacion de tareas repetitivas integrando APIs, alertas y procesos internos.',
+      stack: ['n8n', 'Webhooks', 'APIs REST', 'PostgreSQL'],
+      githubUrl: 'https://github.com/danilodev',
+      vpsUrl: '',
+      badges: [
+        { label: 'n8n', tone: 'n8n' },
+        { label: 'Workflows', tone: 'deployment' }
+      ]
+    }
+  ];
+
+  seedAiProjects.forEach(project => aiProjects.push(normalizeAiProject(project)));
+
+  function renderAiProjects() {
+    const grid = document.getElementById('aiProjectsGrid');
+    const modals = document.getElementById('aiProjectsModals');
+    if (!grid || !modals) return;
+
+    grid.innerHTML = '';
+    modals.innerHTML = '';
+
+    aiProjects.forEach((project, index) => {
+      const modalId = `modalAiDynamic${index + 1}`;
+      const badgesHtml = (project.badges || [])
+        .map(badge => {
+          const badgeClass = badge.className || aiBadgePresets[badge.tone] || 'bg-secondary text-white';
+          return `<span class="badge ${badgeClass}">${badge.label}</span>`;
+        })
+        .join(' ');
+
+      grid.insertAdjacentHTML(
+        'beforeend',
+        `
+          <div class="col-md-4">
+            <div class="card shadow-sm h-100 ai-clickable" data-bs-toggle="modal" data-bs-target="#${modalId}" role="button" tabindex="0" aria-label="Abrir detalle de ${project.title}">
+              <img src="${project.image}" class="card-img-top" alt="${project.title}">
+              <div class="card-body d-flex flex-column">
+                <div class="badges pb-2 text-end">${badgesHtml}</div>
+                <h5 class="card-title">${project.title}</h5>
+                <p class="card-text">${project.cardDescription}</p>
+                <button class="btn btn-primary btn-sm mt-auto" type="button">Ver mas</button>
+              </div>
+            </div>
+          </div>
+        `
+      );
+
+      modals.insertAdjacentHTML(
+        'beforeend',
+        `
+          <div class="modal fade" id="${modalId}" tabindex="-1" aria-labelledby="${modalId}Label" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h5 class="modal-title" id="${modalId}Label">${project.title}</h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                  <img src="${project.image}" class="img-fluid rounded project-modal-shot mb-3" alt="${project.title}">
+                  <p class="mb-2">${project.shortDescription}</p>
+                  <p class="mb-0"><strong>Stack:</strong> ${project.stack.join(', ')}.</p>
+                </div>
+                <div class="modal-footer">
+                  <a href="${project.githubUrl}" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i> GitHub</a>
+                  ${project.vpsUrl
+                    ? `<a href="${project.vpsUrl}" class="btn btn-outline-primary" target="_blank" rel="noopener noreferrer"><i class="bi bi-box-arrow-up-right"></i> VPS / Demo</a>`
+                    : '<a href="#" class="btn btn-outline-primary disabled" aria-disabled="true"><i class="bi bi-hdd-network"></i> VPS (pendiente)</a>'}
+                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      );
+    });
+
+    bindAiCardKeyEvents();
+  }
+
+  function bindAiCardKeyEvents() {
+    const aiCards = document.querySelectorAll('.ai-clickable');
+    aiCards.forEach(card => {
+      card.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          card.click();
+        }
+      });
+    });
+  }
+
+  renderAiProjects();
+
   // Timeline animado
   const items = document.querySelectorAll('.timeline-item');
   function isInViewport(el) {
@@ -918,6 +1399,7 @@
       if (isInViewport(item)) item.classList.add('visible');
     });
   }
+
   window.addEventListener('scroll', animateTimeline);
   window.addEventListener('load', animateTimeline);
 </script>
